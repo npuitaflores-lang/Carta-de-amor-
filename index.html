@@ -6,19 +6,17 @@
     <title>Mi cachetonita hermosa 💜</title>
     <style>
         *{margin:0;padding:0;box-sizing:border-box;font-family:'Georgia',serif}
+        html{height:100%;}
         body{
             background:linear-gradient(135deg,#6A0DAD,#9370DB,#DDA0DD);
             background-attachment:fixed;
             min-height:100vh;
-            display:flex;
-            justify-content:center;
-            align-items:center;
             padding:20px;
             position:relative;
-            overflow:hidden;
+            overflow-y:auto;
         }
         .corazon-fondo{
-            position:absolute;
+            position:fixed;
             color:rgba(255,255,255,0.2);
             font-size:30px;
             animation: flotar 8s infinite ease-in-out;
@@ -36,6 +34,9 @@
             gap:30px;
             z-index:20;
             position:relative;
+            padding:40px 20px;
+            min-height:100vh;
+            justify-content:center;
         }
         .fotos-lado{
             display:grid;
@@ -71,7 +72,8 @@
             border-radius:20px;
             max-width:500px;
             width:100%;
-            padding:40px 30px;
+            margin:20px auto 40px;
+            padding:40px 25px;
             box-shadow:0 10px 40px rgba(106,13,173,.3);
             text-align:center;
             animation: aparecer 1.5s forwards ease-out;
@@ -142,6 +144,7 @@
         @media(max-width:480px){
             .pantalla-inicio{
                 gap:20px;
+                padding:20px;
             }
             .foto-inicio{
                 width:70px;
@@ -152,6 +155,7 @@
             }
             .carta{
                 padding:30px 20px;
+                margin:10px auto 30px;
             }
         }
     </style>
@@ -198,6 +202,7 @@
         boton.onclick = function(){
             pantallaInicio.style.display = 'none';
             carta.style.display = 'block';
+            window.scrollTo(0,0);
         }
 
         function abrirFoto(ruta){
